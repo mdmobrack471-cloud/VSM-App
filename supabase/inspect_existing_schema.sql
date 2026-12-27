@@ -32,7 +32,7 @@ ORDER BY tc.table_name, tc.constraint_type, kcu.ordinal_position;
 
 SELECT id, name, public
 FROM storage.buckets
-WHERE id = 'vsm-pdfs';
+WHERE id IN ('vsm-pdfs', 'vsm-app-pdf-imports', 'vsm-app-voter-backups');
 
 SELECT schemaname, tablename, policyname, permissive, roles, cmd, qual, with_check
 FROM pg_policies

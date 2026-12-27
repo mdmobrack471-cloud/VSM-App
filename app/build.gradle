@@ -8,6 +8,11 @@ def configuredValue = { String propertyName, String environmentName ->
             .getOrElse("")
 }
 
+def javaStringLiteral = { String value ->
+    '"' + value.replace("\\", "\\\\").replace("\"", "\\\"")
+            .replace("\r", "\\r").replace("\n", "\\n") + '"'
+}
+
 android {
     namespace "com.vsmapp"
     compileSdk 35
@@ -16,14 +21,14 @@ android {
         applicationId "com.vsmapp"
         minSdk 23
         targetSdk 34
-        versionCode 1
-        versionName "1.0"
+        versionCode 2
+        versionName "1.1"
 
-        buildConfigField "String", "FIREBASE_API_KEY", "\"${configuredValue('vsm.firebase.apiKey', 'VSM_FIREBASE_API_KEY')}\""
-        buildConfigField "String", "FIREBASE_APP_ID", "\"${configuredValue('vsm.firebase.appId', 'VSM_FIREBASE_APP_ID')}\""
-        buildConfigField "String", "FIREBASE_PROJECT_ID", "\"${configuredValue('vsm.firebase.projectId', 'VSM_FIREBASE_PROJECT_ID')}\""
-        buildConfigField "String", "SUPABASE_URL", "\"${configuredValue('vsm.supabase.url', 'VSM_SUPABASE_URL')}\""
-        buildConfigField "String", "SUPABASE_PUBLISHABLE_KEY", "\"${configuredValue('vsm.supabase.publishableKey', 'VSM_SUPABASE_PUBLISHABLE_KEY')}\""
+        buildConfigField "String", "FIREBASE_API_KEY", javaStringLiteral(configuredValue('vsm.firebase.apiKey', 'VSM_FIREBASE_API_KEY'))
+        buildConfigField "String", "FIREBASE_APP_ID", javaStringLiteral(configuredValue('vsm.firebase.appId', 'VSM_FIREBASE_APP_ID'))
+        buildConfigField "String", "FIREBASE_PROJECT_ID", javaStringLiteral(configuredValue('vsm.firebase.projectId', 'VSM_FIREBASE_PROJECT_ID'))
+        buildConfigField "String", "SUPABASE_URL", javaStringLiteral(configuredValue('vsm.supabase.url', 'VSM_SUPABASE_URL'))
+        buildConfigField "String", "SUPABASE_PUBLISHABLE_KEY", javaStringLiteral(configuredValue('vsm.supabase.publishableKey', 'VSM_SUPABASE_PUBLISHABLE_KEY'))
     }
 
     buildFeatures {
@@ -35,4 +40,20 @@ dependencies {
     implementation platform("com.google.firebase:firebase-bom:33.7.0")
     implementation "com.google.firebase:firebase-auth"
     implementation "com.tom-roush:pdfbox-android:2.0.27.0"
+}
+
+def voterImportCheckClasses = layout.buildDirectory.dir("classes/voterImportCheck")
+
+tasks.register("compileVoterImportCheck", JavaCompile) {
+    source files(
+            "src/main/java/com/vsmapp/VoterImportParser.java",
+            "src/test/java/com/vsmapp/VoterImportParserCheck.java")
+    destinationDirectory.set(voterImportCheckClasses)
+    options.release.set(17)
+}
+
+tasks.register("testVoterImport", JavaExec) {
+    dependsOn("compileVoterImportCheck")
+    classpath = files(voterImportCheckClasses)
+    mainClass.set("com.vsmapp.VoterImportParserCheck")
 }

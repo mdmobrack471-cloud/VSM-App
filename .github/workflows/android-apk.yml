@@ -37,6 +37,9 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Test PDF import parsing
+        run: ./gradlew --no-daemon testVoterImport
+
       - name: Build debug APK
         env:
           VSM_FIREBASE_API_KEY: ${{ secrets.VSM_FIREBASE_API_KEY }}
