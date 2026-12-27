@@ -1,0 +1,25 @@
+<resources>
+    <string name="app_name">ভোটার তালিকা</string>
+    <string name="app_title">ভোটার তালিকা ব্যবস্থাপনা</string>
+    <string name="search_hint">নাম, ভোটার আইডি, ক্রমিক বা এলাকা দিয়ে খুঁজুন</string>
+    <string name="add_voter">+ নতুন ভোটার</string>
+    <string name="edit">সম্পাদনা</string>
+    <string name="delete">মুছুন</string>
+    <string name="empty_list">কোনো ভোটার নেই। নতুন ভোটার যোগ করুন।</string>
+    <string name="empty_search">কোনো মিল পাওয়া যায়নি।</string>
+    <string name="name">ভোটারের নাম *</string>
+    <string name="voter_id">ভোটার আইডি *</string>
+    <string name="guardian">পিতা/স্বামী/অভিভাবকের নাম</string>
+    <string name="serial">তালিকার ক্রমিক নম্বর</string>
+    <string name="area">এলাকা / ওয়ার্ড</string>
+    <string name="save">সংরক্ষণ</string>
+    <string name="cancel">বাতিল</string>
+    <string name="delete_title">ভোটার মুছে ফেলবেন?</string>
+    <string name="delete_message">এই তথ্যটি এই ডিভাইস থেকে স্থায়ীভাবে মুছে যাবে।</string>
+    <string name="required_fields">নাম ও ভোটার আইডি দিতে হবে।</string>
+    <string name="duplicate_id">এই ভোটার আইডি দিয়ে একটি তথ্য আগে থেকেই আছে।</string>
+    <string name="voter_count">মোট ভোটার: %1$d</string>
+    <string name="guardian_value">অভিভাবক: %1$s</string>
+    <string name="serial_value">ক্রমিক: %1$s</string>
+    <string name="area_value">এলাকা: %1$s</string>
+</resources>

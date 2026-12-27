@@ -1,0 +1,52 @@
+name: Android APK
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android platform
+        run: sdkmanager "platforms;android-35"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build debug APK
+        env:
+          VSM_FIREBASE_API_KEY: ${{ secrets.VSM_FIREBASE_API_KEY }}
+          VSM_FIREBASE_APP_ID: ${{ secrets.VSM_FIREBASE_APP_ID }}
+          VSM_FIREBASE_PROJECT_ID: ${{ secrets.VSM_FIREBASE_PROJECT_ID }}
+          VSM_SUPABASE_URL: ${{ vars.VSM_SUPABASE_URL }}
+          VSM_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VSM_SUPABASE_PUBLISHABLE_KEY }}
+        run: ./gradlew --no-daemon assembleDebug
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: vsm-app-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error

@@ -1,0 +1,38 @@
+plugins {
+    id "com.android.application"
+}
+
+def configuredValue = { String propertyName, String environmentName ->
+    providers.gradleProperty(propertyName)
+            .orElse(providers.environmentVariable(environmentName))
+            .getOrElse("")
+}
+
+android {
+    namespace "com.vsmapp"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.vsmapp"
+        minSdk 23
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+
+        buildConfigField "String", "FIREBASE_API_KEY", "\"${configuredValue('vsm.firebase.apiKey', 'VSM_FIREBASE_API_KEY')}\""
+        buildConfigField "String", "FIREBASE_APP_ID", "\"${configuredValue('vsm.firebase.appId', 'VSM_FIREBASE_APP_ID')}\""
+        buildConfigField "String", "FIREBASE_PROJECT_ID", "\"${configuredValue('vsm.firebase.projectId', 'VSM_FIREBASE_PROJECT_ID')}\""
+        buildConfigField "String", "SUPABASE_URL", "\"${configuredValue('vsm.supabase.url', 'VSM_SUPABASE_URL')}\""
+        buildConfigField "String", "SUPABASE_PUBLISHABLE_KEY", "\"${configuredValue('vsm.supabase.publishableKey', 'VSM_SUPABASE_PUBLISHABLE_KEY')}\""
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+}
+
+dependencies {
+    implementation platform("com.google.firebase:firebase-bom:33.7.0")
+    implementation "com.google.firebase:firebase-auth"
+    implementation "com.tom-roush:pdfbox-android:2.0.27.0"
+}
